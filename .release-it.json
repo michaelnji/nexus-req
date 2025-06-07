@@ -4,6 +4,17 @@
         "tag": true,
         "tagName": "v${version}"
     },
+    "plugins": {
+        "@release-it/conventional-changelog": {
+            "preset": {
+                "name": "conventionalcommits",
+                "overrides": {
+                    "conventional-changelog-conventionalcommits": "8.0.0"
+                }
+            },
+            "infile": "CHANGELOG.md"
+        }
+    },
     "github": {
         "release": true,
         "tokenRef": "NEXUS_AUTH",
@@ -19,7 +30,6 @@
         ]
     },
     "npm": {
-        "publish": true,
-        "ignoreVersion": true
+        "publish": true
     }
 }

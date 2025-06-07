@@ -1,6 +1,6 @@
 {
   "name": "nexus-req",
-  "version": "2.0.3",
+  "version": "1.0.0",
   "author": {
     "name": "COD3V1L",
     "email": "codebase65@outlook.com",
@@ -84,5 +84,8 @@
       ]
     }
   },
-  "typings": "./dist/nexus-req.d.ts"
+  "typings": "./dist/nexus-req.d.ts",
+  "dependencies": {
+    "@release-it/conventional-changelog": "^10.0.1"
+  }
 }
