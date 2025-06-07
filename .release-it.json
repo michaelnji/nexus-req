@@ -1,11 +1,13 @@
 {
     "git": {
         "requireBranch": "main",
+        "tag": true,
         "tagName": "v${version}"
     },
     "github": {
         "release": true,
-        "tokenRef": "NEXUS_AUTH"
+        "tokenRef": "NEXUS_AUTH",
+        "assets": "dist/**"
     },
     "hooks": {
         "before:init": [
@@ -17,6 +19,7 @@
         ]
     },
     "npm": {
-        "publish": true
+        "publish": true,
+        "ignoreVersion": true
     }
 }
