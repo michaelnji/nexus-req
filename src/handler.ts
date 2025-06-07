@@ -51,11 +51,12 @@ export function sendServerResponse(
     message: string,
     data: unknown = null
 ): ServerResponse<StatusCodes | ErrorCodes, unknown> {
+
     if (successCodes.find((x) => x === status) === undefined && errorCodes.find((x) => x === status) === undefined) {
         throw new Error('incorrect value for status')
     }
-    const isSuccess = successCodes.find((x) => x === status) !== undefined
 
+    const isSuccess = successCodes.find((x) => x === status) !== undefined
     return {
         status,
         message,
