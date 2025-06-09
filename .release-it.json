@@ -30,7 +30,6 @@
         ]
     },
     "npm": {
-        "publish": true,
-        "ignoreVersion": true
+        "publish": true
     }
 }
