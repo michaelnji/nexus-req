@@ -13,7 +13,7 @@
         "before:init": [
             "git pull",
             "bun test"
-        ],
+        ]
     },
     "npm": {
         "publish": true
