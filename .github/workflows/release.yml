@@ -1,39 +1,39 @@
-name: Release & Publish to NPM
-on: 
-  pull_request:
-    types: [closed]
-    branches:
-      - main
-jobs:
-  release:
-    permissions:
-      contents: write
-    if: github.event.pull_request.merged == true
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Checkout source code
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: 22.16.0
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2
-      - name: Install dependencies
-        run: bun i
-      - name: Initialize Git user
-        run: |
-            git config --global user.email "codebase65@outlook.com"
-            git config --global user.name "GH releases"
-      - name: Initialize NPM Auth
-        run: npm config set //registry.npmjs.org/:_authToken $NPM_TOKEN
-        env: 
-          NPM_TOKEN: ${{secrets.NPM_TOKEN}}
-      - name: Release package
-        run: bun run release --ci
-        env:
-          NEXUS_AUTH: ${{secrets.NEXUS_AUTH}}
-          NPM_TOKEN: ${{secrets.NPM_TOKEN}}
+# name: Release & Publish to NPM
+# on: 
+#   pull_request:
+#     types: [closed]
+#     branches:
+#       - main
+# jobs:
+#   release:
+#     permissions:
+#       contents: write
+#     if: github.event.pull_request.merged == true
+#     runs-on: ubuntu-24.04
+#     steps:
+#       - name: Checkout source code
+#         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+#       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+#         with:
+#           node-version: 22.16.0
+#       - name: Setup Bun
+#         uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2
+#       - name: Install dependencies
+#         run: bun i
+#       - name: Initialize Git user
+#         run: |
+#             git config --global user.email "codebase65@outlook.com"
+#             git config --global user.name "GH releases"
+#       - name: Initialize NPM Auth
+#         run: npm config set //registry.npmjs.org/:_authToken $NPM_TOKEN
+#         env: 
+#           NPM_TOKEN: ${{secrets.NPM_TOKEN}}
+#       - name: Release package
+#         run: bun run release --ci
+#         env:
+#           NEXUS_AUTH: ${{secrets.NEXUS_AUTH}}
+#           NPM_TOKEN: ${{secrets.NPM_TOKEN}}
 
 
-      - name: End message
-        run: echo 'done'
+#       - name: End message
+#         run: echo 'done'
