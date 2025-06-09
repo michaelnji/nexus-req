@@ -1,7 +1,7 @@
 {
     "git": {
         "requireBranch": "main",
-        "tag": true,
+        "tag": false,
         "tagName": "v${version}"
     },
     "plugins": {
