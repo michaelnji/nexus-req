@@ -1,6 +1,6 @@
 {
   "name": "nexus-req",
-  "version": "3.1.4",
+  "version": "3.1.5",
   "author": {
     "name": "COD3V1L",
     "email": "codebase65@outlook.com",
@@ -73,7 +73,7 @@
     "test:c": "vitest --coverage",
     "format": "prettier . --write",
     "upgrade": "upgradeps",
-    "release": "bun run build && release-it"
+    "release": "bun run build && np"
   },
   "type": "module",
   "types": "./dist/nexus-req.d.ts",
