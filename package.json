@@ -33,14 +33,14 @@
   },
   "exports": {
     ".": {
+      "types": "./dist/nexus-req.d.ts",
       "require": "./dist/nexus-req.cjs",
-      "import": "./dist/nexus-req.esm.js",
-      "types": "./dist/nexus-req.d.ts"
+      "import": "./dist/nexus-req.esm.js"
     },
     "./dist/": {
+      "types": "./dist/",
       "import": "./dist/",
-      "require": "./dist/",
-      "types": "./dist/"
+      "require": "./dist/"
     }
   },
   "bugs": {
