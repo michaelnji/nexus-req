@@ -4,19 +4,8 @@
         "tag": false,
         "tagName": "v${version}"
     },
-    "plugins": {
-        "@release-it/conventional-changelog": {
-            "preset": {
-                "name": "conventionalcommits",
-                "overrides": {
-                    "conventional-changelog-conventionalcommits": "8.0.0"
-                }
-            },
-            "infile": "CHANGELOG.md"
-        }
-    },
     "github": {
-        "release": true,
+        "release": false,
         "tokenRef": "NEXUS_AUTH",
         "assets": "dist/**"
     },
@@ -25,9 +14,6 @@
             "git pull",
             "bun test"
         ],
-        "after:bump": [
-            "bunx auto-changelog -p"
-        ]
     },
     "npm": {
         "publish": true
